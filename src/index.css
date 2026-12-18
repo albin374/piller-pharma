@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-navy-950: #1b467e;
+  --color-navy-900: #255ca3;
+  --color-navy-800: #2a66b3;
+  --color-pharma-600: #255ca3;
+  --color-pharma-500: #2f6ec0;
+  --color-pharma-400: #4c89d6;
+  --color-ice-50: #f3f7fc;
+  --color-ice-100: #e5eef8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
