@@ -1,6 +1,10 @@
 import pillarWhiteLogo from '../assets/White Pillar Pharma Logo on Transparency-Photoroom.png'
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (path: string, hash?: string) => void
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -36,7 +40,7 @@ export function Footer() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Rounded Blue CTA Banner Card */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-pharma-600 via-pharma-600 to-navy-800 px-8 py-10 shadow-2xl shadow-navy-950/50 sm:px-12 sm:py-12">
+        <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-pharma-600 via-pharma-600 to-navy-800 px-8 py-10 shadow-2xl shadow-navy-950/50 sm:px-12 sm:py-12">
           {/* Subtle Grid Overlay on Right of Card */}
           <div
             className="pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-20"
@@ -147,28 +151,75 @@ export function Footer() {
           <div className="lg:col-span-2">
             <ul className="space-y-3 text-sm font-medium">
               <li>
-                <a href="#home" className="text-slate-200 transition-colors hover:text-sky-400">
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('/', '#home')
+                  }}
+                  className="text-slate-200 transition-colors hover:text-sky-400"
+                >
                   Home
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-slate-200 transition-colors hover:text-sky-400">
+                <a
+                  href="/about"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('/about')
+                  }}
+                  className="text-slate-200 transition-colors hover:text-sky-400"
+                >
                   About
                 </a>
               </li>
               <li>
-                <a href="#products" className="text-slate-200 transition-colors hover:text-sky-400">
+                <a
+                  href="/products"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('/products')
+                  }}
+                  className="text-slate-200 transition-colors hover:text-sky-400"
+                >
                   Products
                 </a>
               </li>
               <li>
-                <a href="#services" className="text-slate-200 transition-colors hover:text-sky-400">
+                <a
+                  href="/services"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('/services')
+                  }}
+                  className="text-slate-200 transition-colors hover:text-sky-400"
+                >
                   Services
                 </a>
               </li>
               <li>
-                <a href="#partners" className="text-slate-200 transition-colors hover:text-sky-400">
+                <a
+                  href="/#partners"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('/', '#partners')
+                  }}
+                  className="text-slate-200 transition-colors hover:text-sky-400"
+                >
                   Partners
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate('/contact')
+                  }}
+                  className="text-slate-200 transition-colors hover:text-sky-400"
+                >
+                  Contact
                 </a>
               </li>
             </ul>
@@ -216,7 +267,7 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="absolute left-1/2 top-0 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-pharma-600 text-white shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-[58%] hover:bg-pharma-500"
+            className="absolute left-1/2 top-0 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-pharma-600 text-white shadow-lg shadow-blue-600/30 transition-all hover:translate-y-[-58%] hover:bg-pharma-500"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 11l7-7 7 7M5 18l7-7 7 7" />

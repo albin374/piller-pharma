@@ -3,13 +3,19 @@ import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 import pillarLogo from '../assets/Pillar Pharma Glossy Blue Logo.png'
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Products', href: '#products' },
-  { label: 'Services', href: '#services' },
+  { label: 'Home', path: '/', hash: '#home' },
+  { label: 'About', path: '/about', hash: undefined },
+  { label: 'Products', path: '/products', hash: undefined },
+  { label: 'Services', path: '/services', hash: undefined },
+  { label: 'Contact', path: '/contact', hash: undefined },
 ]
 
-export function Navbar() {
+interface NavbarProps {
+  currentPath: string
+  onNavigate: (path: string, hash?: string) => void
+}
+
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -102,7 +108,14 @@ export function Navbar() {
       <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white shadow-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
-          <a href="#home" className="group flex items-center">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate('/')
+            }}
+            className="group flex items-center"
+          >
             <img
               src={pillarLogo}
               alt="Pillar Pharma"
@@ -111,20 +124,41 @@ export function Navbar() {
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="relative py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-pharma-600 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-pharma-600 after:transition-all after:duration-200 hover:after:w-full"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-7" aria-label="Main">
+            {navLinks.map((link) => {
+              const isActive =
+                link.path === '/about'
+                  ? currentPath === '/about'
+                  : link.path === '/products'
+                    ? currentPath === '/products'
+                    : link.path === '/services'
+                      ? currentPath === '/services'
+                      : link.path === '/contact'
+                        ? currentPath === '/contact'
+                        : currentPath === '/' && link.label === 'Home'
+              const href = link.hash ? `${link.path}${link.hash}` : link.path
+              return (
+                <a
+                  key={link.label}
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onNavigate(link.path, link.hash)
+                  }}
+                  className={`relative whitespace-nowrap py-2 text-sm font-semibold transition-colors hover:text-pharma-600 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-pharma-600 after:transition-all after:duration-200 hover:after:w-full ${
+                    isActive
+                      ? 'text-pharma-600 after:w-full'
+                      : 'text-slate-700 after:w-0'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              )
+            })}
           </nav>
 
           {/* Right Contact & CTA */}
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center gap-5 lg:flex">
             <a
               href="tel:+97145876443"
               className="group flex items-center gap-2.5 text-left"
@@ -148,7 +182,11 @@ export function Navbar() {
             </a>
 
             <a
-              href="#contact"
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate('/contact')
+              }}
               className="rounded-lg bg-pharma-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition-all hover:bg-navy-900 hover:shadow-md"
             >
               Partner With Us
@@ -159,7 +197,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-ice-50 hover:text-pharma-600 md:hidden"
+            className="inline-flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-semibold text-slate-700 hover:bg-ice-50 hover:text-pharma-600 lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -172,26 +210,52 @@ export function Navbar() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
+            <span>Menu</span>
           </button>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-slate-100 bg-white px-4 pb-5 pt-3 md:hidden">
+          <div className="border-t border-slate-100 bg-white px-4 pb-5 pt-3 lg:hidden">
             <nav className="flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-ice-50 hover:text-pharma-600"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive =
+                  link.path === '/about'
+                    ? currentPath === '/about'
+                    : link.path === '/products'
+                      ? currentPath === '/products'
+                      : link.path === '/services'
+                        ? currentPath === '/services'
+                        : link.path === '/contact'
+                          ? currentPath === '/contact'
+                          : currentPath === '/' && link.label === 'Home'
+                const href = link.hash ? `${link.path}${link.hash}` : link.path
+                return (
+                  <a
+                    key={link.label}
+                    href={href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setMobileOpen(false)
+                      onNavigate(link.path, link.hash)
+                    }}
+                    className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-ice-50 text-pharma-600'
+                        : 'text-slate-700 hover:bg-ice-50 hover:text-pharma-600'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                )
+              })}
               <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setMobileOpen(false)
+                  onNavigate('/contact')
+                }}
                 className="mt-2 rounded-lg bg-pharma-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Partner With Us
