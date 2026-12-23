@@ -1,9 +1,25 @@
+import { Globe2, PackageCheck, ThermometerSnowflake } from 'lucide-react'
 import aboutPharmaImg from '../assets/about-pharma.jpg'
 
 const stats = [
-  { value: '50+', label: 'Global Pharma', sublabel: 'Partners' },
-  { value: '1,200+', label: 'Registered', sublabel: 'Formulations' },
-  { value: '99.8%', label: 'Cold-Chain', sublabel: 'Integrity' },
+  {
+    value: '50+',
+    label: 'Global Pharma',
+    sublabel: 'Partners',
+    icon: Globe2,
+  },
+  {
+    value: '1,200+',
+    label: 'Registered',
+    sublabel: 'Formulations',
+    icon: PackageCheck,
+  },
+  {
+    value: '99.8%',
+    label: 'Cold-Chain',
+    sublabel: 'Integrity',
+    icon: ThermometerSnowflake,
+  },
 ]
 
 export function AboutSection() {
@@ -63,26 +79,39 @@ export function AboutSection() {
               temperature-controlled logistics.
             </p>
 
-            {/* 3-Stat Row */}
-            <div className="mt-8 grid grid-cols-3 divide-x divide-slate-200/70">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex flex-col items-center px-2 text-center sm:px-4"
-                >
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-pharma-600 to-navy-900 text-white shadow-md shadow-blue-600/20 ring-4 ring-ice-100 sm:h-24 sm:w-24">
-                    <span className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">
+            {/* 3-Stat Card Grid */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {stats.map((stat) => {
+                const Icon = stat.icon
+                return (
+                  <div
+                    key={stat.label}
+                    className="group relative overflow-hidden rounded-2xl bg-linear-to-br from-navy-950 via-navy-900 to-pharma-600 p-5 text-white shadow-lg shadow-navy-900/15 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-pharma-600/25"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sky-400/20 blur-xl transition-transform duration-300 group-hover:scale-125"
+                    />
+
+                    <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-sky-300 backdrop-blur-xs transition-colors group-hover:bg-white/20 group-hover:text-white">
+                      <Icon className="h-5 w-5" strokeWidth={1.8} />
+                    </div>
+
+                    <div className="relative z-10 mt-4 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                       {stat.value}
-                    </span>
+                    </div>
+
+                    <div className="relative z-10 mt-1 text-xs font-bold text-white">
+                      {stat.label}{' '}
+                      <span className="block font-medium text-sky-200/85">
+                        {stat.sublabel}
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 mt-4 h-1 w-8 rounded-full bg-sky-400 transition-all duration-300 group-hover:w-14" />
                   </div>
-                  <div className="mt-4 text-xs font-bold text-navy-900 sm:text-sm">
-                    {stat.label}
-                  </div>
-                  <div className="text-xs font-medium text-slate-500">
-                    {stat.sublabel}
-                  </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </div>
