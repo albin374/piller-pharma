@@ -12,7 +12,7 @@ import {
   Target,
   ThermometerSnowflake,
 } from 'lucide-react'
-import aboutPharmaImg from '../assets/about-clinical-care.jpg'
+import aboutPharmaImg from '../assets/about-pharma.jpg'
 import aboutBannerImg from '../assets/Gemini_Generated_Image (2).png'
 import globalMapImg from '../assets/global-map.jpg'
 import excellenceBg from '../assets/excellence-bg.webp'
