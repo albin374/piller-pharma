@@ -1,36 +1,112 @@
-import { ChevronRight } from 'lucide-react'
+import {
+  BarChart3,
+  BriefcaseMedical,
+  Building2,
+  ChevronRight,
+  ClipboardCheck,
+  HeartPulse,
+  Microscope,
+  ShieldCheck,
+  Stethoscope,
+  ThermometerSnowflake,
+  Truck,
+} from 'lucide-react'
 import servicesBannerImg from '../assets/Pharmaceutical Lab_ Pills and Pipette.png'
-import { BusinessSegmentsSection } from '../components/BusinessSegmentsSection'
-import { ServicesSection } from '../components/ServicesSection'
 
 interface ServicesPageProps {
   onNavigate: (path: string, hash?: string) => void
 }
 
-const excellenceSteps = [
+const careDivisions = [
+  {
+    title: 'ACUTE & HOSPITAL CARE',
+    description:
+      'Direct supply of sterile injectables, ICU therapeutics, and surgical consumables tailored for tertiary hospitals and trauma centers.',
+    icon: HeartPulse,
+  },
+  {
+    title: 'DIAGNOSTIC SOLUTIONS',
+    description:
+      'Rapid point-of-care testing kits, clinical laboratory reagents, and automated screening consumables supporting accurate triage.',
+    icon: Microscope,
+  },
+  {
+    title: 'SPECIALTY BIOLOGICS',
+    description:
+      'End-to-end 2°C–8°C cold-chain handling for temperature-sensitive monoclonal antibodies, vaccines, and immunology therapies.',
+    icon: Stethoscope,
+  },
+  {
+    title: 'PHARMACY & RETAIL',
+    description:
+      'Reliable replenishment of chronic-care oral formulations, respiratory inhalers, and clinical nutrition across regional pharmacy groups.',
+    icon: BriefcaseMedical,
+  },
+]
+
+const serviceOfferings = [
+  {
+    title: 'Demand Forecasting & Analytics',
+    description:
+      'Granular regional consumption tracking and formulary gap analysis help our manufacturing partners plan production and inventory with confidence.',
+    icon: BarChart3,
+  },
+  {
+    title: 'Public & Private Tenders',
+    description:
+      'Dedicated bid preparation, compliance documentation, and competitive pricing frameworks for ministry of health and hospital group tenders.',
+    icon: ClipboardCheck,
+  },
+  {
+    title: 'Medical & Scientific Outreach',
+    description:
+      'Field clinical specialists and omnichannel medical education programs that build awareness and adoption among prescribing clinicians.',
+    icon: Building2,
+  },
+  {
+    title: 'Customs & Importation',
+    description:
+      'Streamlined port clearance, import permit management, and batch-release coordination eliminating border delays for time-critical stock.',
+    icon: Truck,
+  },
+  {
+    title: 'GDP Cold-Chain Warehousing',
+    description:
+      'Temperature-mapped 2°C–8°C and 15°C–25°C storage suites equipped with 24/7 telemetry alerts and backup power redundancy.',
+    icon: ThermometerSnowflake,
+  },
+  {
+    title: 'Registration & Pharmacovigilance',
+    description:
+      'Full CTD dossier compilation, product lifecycle renewals, and Qualified Person for Pharmacovigilance (QPPV) safety reporting.',
+    icon: ShieldCheck,
+  },
+]
+
+const deliveryFramework = [
   {
     number: '01',
-    title: 'Data-Driven Market Intelligence',
+    title: 'Portfolio Assessment & Licensing',
     description:
-      'Pillar Pharma offers data-driven market intelligence, helping partners stay ahead with emerging therapeutic trends. Our insights empower strategic decisions, giving clients a competitive edge across evolving healthcare markets.',
+      'We evaluate clinical demand, reimbursement pathways, and competitive positioning to build a tailored market-entry roadmap for each partner.',
   },
   {
     number: '02',
-    title: 'End-to-End Tender Expertise',
+    title: 'Regulatory Dossier & Approval',
     description:
-      'With dedicated tender management expertise, Pillar Pharma ensures accurate pricing, quality sourcing, and reliable fulfillment. Our structured approach secures critical institutional contracts and delivers on-time solutions.',
+      'Our regulatory affairs specialists compile localized submissions, coordinate stability reviews, and secure timely health authority registrations.',
   },
   {
     number: '03',
-    title: 'Tailored Commercial Strategy',
+    title: 'Validated Import & Cold-Chain',
     description:
-      'Rooted in our Dubai hub, our commercial and marketing strategies are customized for diverse regional markets. We optimize product positioning and channel reach, driving clinical adoption and sustainable partner growth.',
+      'Shipments clear customs into our Dubai GDP facility with full serialization checks and continuous temperature monitoring from origin to dock.',
   },
   {
     number: '04',
-    title: 'Validated Logistics & Regulatory Support',
+    title: 'Hospital & Channel Fulfillment',
     description:
-      'Our cold-chain distribution and regulatory affairs teams ensure safe, compliant transport of medical products. We simplify market entry, dossier registration, and pharmacovigilance to meet region-specific standards.',
+      'Scheduled last-mile delivery and ongoing pharmacovigilance ensure hospitals, clinics, and pharmacies maintain uninterrupted patient supply.',
   },
 ]
 
@@ -75,59 +151,164 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </nav>
 
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Services
+            Our Services
           </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
+            End-to-end pharmaceutical commercialization, regulatory affairs,
+            tender execution, and GDP-compliant cold-chain logistics.
+          </p>
         </div>
       </section>
 
-      {/* 2. Business Segments */}
-      <BusinessSegmentsSection />
+      {/* 2. Healthcare Focus Areas */}
+      <section className="relative overflow-hidden bg-linear-to-b from-ice-50 via-ice-100/60 to-ice-50 py-20 lg:py-24">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-35"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.18) 1px, transparent 0)',
+            backgroundSize: '24px 24px',
+          }}
+        />
 
-      {/* 3. Our Services (6-Card Architectural Grid) */}
-      <ServicesSection />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-0.5 w-8 rounded-full bg-pharma-600" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-pharma-600">
+                Clinical Coverage
+              </span>
+            </div>
+            <h2 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight text-slate-900 sm:text-5xl">
+              Service <span className="text-pharma-600">Divisions</span>
+            </h2>
+          </div>
 
-      {/* 4. Driving Excellence in Global Healthcare Solutions (4 Numbered Pillars) */}
+          <div className="grid gap-6 md:grid-cols-2">
+            {careDivisions.map((division, index) => {
+              const Icon = division.icon
+              const stepNum = `0${index + 1}`
+              return (
+                <article
+                  key={division.title}
+                  className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-8 shadow-md shadow-navy-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-pharma-400/50 hover:shadow-xl"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-pharma-600 to-navy-900 text-white shadow-md shadow-blue-600/20 transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-7 w-7" strokeWidth={1.7} />
+                      </div>
+                      <span className="rounded-full bg-ice-100 px-3 py-1 font-display text-xs font-extrabold tracking-wider text-pharma-600">
+                        {stepNum}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 font-display text-xl font-extrabold tracking-tight text-slate-900">
+                      {division.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                      {division.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 h-1 w-10 rounded-full bg-pharma-600/20 transition-all duration-300 group-hover:w-16 group-hover:bg-pharma-600" />
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Core Service Capabilities (6-Card Architectural Grid) */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-0.5 w-8 rounded-full bg-pharma-600" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-pharma-600">
+                Integrated Capabilities
+              </span>
+              <span className="h-0.5 w-8 rounded-full bg-pharma-600" />
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              What We <span className="text-pharma-600">Deliver</span>
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceOfferings.map((service) => {
+              const Icon = service.icon
+
+              return (
+                <article
+                  key={service.title}
+                  className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-8 shadow-md shadow-navy-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-pharma-400/50 hover:shadow-xl"
+                >
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-ice-100 text-pharma-600 transition-colors group-hover:bg-pharma-600 group-hover:text-white">
+                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                  </div>
+
+                  <h3 className="mt-6 font-display text-xl font-extrabold text-slate-900">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {service.description}
+                  </p>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. 4-Step Delivery Framework */}
       <section className="relative overflow-hidden border-t border-slate-100 bg-ice-50/70 py-20 lg:py-28">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2.5">
               <span className="h-0.5 w-8 rounded-full bg-pharma-600" />
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-pharma-600">
-                How We Deliver
+                Execution Model
               </span>
               <span className="h-0.5 w-8 rounded-full bg-pharma-600" />
             </div>
 
             <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Driving Excellence in Global{' '}
-              <span className="text-pharma-600">Healthcare Solutions</span>
+              From Manufacturer Dock to{' '}
+              <span className="text-pharma-600">Point of Care</span>
             </h2>
           </div>
 
-          <div className="mt-14 grid overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm sm:grid-cols-2 lg:grid-cols-4">
-            {excellenceSteps.map((step, index) => (
-              <div
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {deliveryFramework.map((step) => (
+              <article
                 key={step.number}
-                className={`group flex flex-col p-8 transition-colors duration-200 hover:bg-ice-50/60 ${
-                  index < excellenceSteps.length - 1
-                    ? 'border-b border-slate-200/80 lg:border-b-0 lg:border-r'
-                    : ''
-                } ${index % 2 === 0 ? 'sm:border-r sm:border-slate-200/80' : ''} ${
-                  index < 2 ? 'sm:border-b lg:border-b-0' : ''
-                }`}
+                className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 shadow-md shadow-navy-900/5 transition-all duration-300 hover:-translate-y-1 hover:border-pharma-400/50 hover:shadow-xl"
               >
-                <span className="font-display text-5xl font-extrabold tracking-tight text-pharma-600/20 transition-colors group-hover:text-pharma-600">
-                  {step.number}
-                </span>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-pharma-600 to-navy-900 font-display text-lg font-extrabold text-white shadow-md shadow-blue-600/20 transition-transform duration-300 group-hover:scale-105">
+                      {step.number}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                      Stage {step.number}
+                    </span>
+                  </div>
 
-                <h3 className="mt-4 font-display text-lg font-extrabold text-slate-900">
-                  {step.title}
-                </h3>
+                  <h3 className="mt-6 font-display text-lg font-extrabold tracking-tight text-slate-900">
+                    {step.title}
+                  </h3>
 
-                <p className="mt-3 text-justify text-sm leading-[1.85] text-slate-600">
-                  {step.description}
-                </p>
-              </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {step.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 h-1 w-10 rounded-full bg-pharma-600/20 transition-all duration-300 group-hover:w-16 group-hover:bg-pharma-600" />
+              </article>
             ))}
           </div>
         </div>
